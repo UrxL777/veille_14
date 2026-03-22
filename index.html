@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Serveur d'Hebergement — Veille Technologique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f4f4;
+      color: #111;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-title { font-size: 14px; font-weight: 700; color: #111; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500;
+      color: #666; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #0369a1; }
+
+    .hero {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 90px 40px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(3,105,161,0.2);
+      color: #38bdf8;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #0ea5e9; }
+    .hero p {
+      font-size: 16px;
+      color: #999;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 28px;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fafafa;
+    }
+    .card-num {
+      background: #0369a1;
+      color: #fff;
+      font-size: 13px; font-weight: 700;
+      width: 30px; height: 30px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-header h2 { font-size: 17px; font-weight: 700; }
+
+    .card-body { padding: 28px; }
+    .card-body p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .card-body p:last-child { margin-bottom: 0; }
+    .card-body strong { color: #111; font-weight: 600; }
+
+    .highlight {
+      background: #f0f9ff;
+      border-left: 3px solid #0369a1;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #075985;
+      line-height: 1.75;
+    }
+
+    .highlight-red {
+      background: #fff1f2;
+      border-left: 3px solid #e11d48;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #9f1239;
+      line-height: 1.75;
+    }
+
+    .liste { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+    .liste li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.75;
+    }
+    .liste li::before {
+      content: "—";
+      color: #0369a1;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .liste-red li::before { color: #e11d48; }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .type-box {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 18px 16px;
+      transition: border-color 0.2s;
+    }
+    .type-box:hover { border-color: #0369a1; }
+    .type-title {
+      font-size: 13px; font-weight: 700;
+      color: #111; margin-bottom: 6px;
+    }
+    .type-desc { font-size: 12px; color: #555; line-height: 1.6; }
+
+    .outils-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .outil-item {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .outil-item .outil-name {
+      font-size: 14px; font-weight: 700;
+      color: #111; margin-bottom: 6px;
+    }
+    .outil-item .outil-desc {
+      font-size: 13px; color: #555; line-height: 1.7;
+    }
+
+    .code-block {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #ccc;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+    .code-block .cm { color: #546e7a; font-style: italic; }
+    .code-block .kw { color: #c792ea; }
+    .code-block .fn { color: #82aaff; }
+    .code-block .str { color: #c3e88d; }
+
+    footer {
+      background: #111;
+      color: #555;
+      text-align: center;
+      padding: 28px;
+      font-size: 13px;
+    }
+    footer span { color: #0ea5e9; }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px; }
+      .card-body { padding: 20px; }
+      .types-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-title">Veille Technologique</div>
+  <ul class="nav-links">
+    <li><a href="#definition">Definition</a></li>
+    <li><a href="#avantages">Avantages</a></li>
+    <li><a href="#comment">Comment utiliser</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Veille Technologique</div>
+  <h1>Serveur d'<span>Hebergement</span></h1>
+  <p>Decouvrez ce qu'est un serveur d'hebergement, a quoi il sert, ses avantages, ses inconvenients et comment l'utiliser ou en creer un.</p>
+</div>
+
+<main>
+
+  <!-- 01 DEFINITION -->
+  <div class="card" id="definition">
+    <div class="card-header">
+      <div class="card-num">01</div>
+      <h2>Qu'est-ce qu'un serveur d'hebergement et a quoi sert-il ?</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Un <strong>serveur d'hebergement</strong> est un ordinateur tres puissant connecte en permanence a internet qui stocke les fichiers de votre site web ou application et les rend accessibles a tout le monde dans le monde entier, 24 heures sur 24 et 7 jours sur 7.
+      </p>
+      <p>
+        Pour mieux comprendre, imaginez que votre site web est une boutique. Pour que vos clients puissent venir acheter, vous avez besoin d'un local physique. Le serveur d'hebergement c'est exactement ce local. Sans lui, votre site existe uniquement sur votre ordinateur et personne d'autre ne peut le voir ni y acceder.
+      </p>
+
+      <div class="highlight">
+        En resume : un serveur d'hebergement est la maison de votre site web sur internet. Il stocke vos fichiers, vos images et votre code, puis les envoie a chaque visiteur qui tape votre adresse dans son navigateur.
+      </div>
+
+      <p>A quoi sert concretement un serveur d'hebergement :</p>
+      <ul class="liste">
+        <li><span><strong>Stocker les fichiers :</strong> tous les fichiers HTML, CSS, images, videos et bases de donnees de votre site sont sauvegardes sur le serveur et disponibles a tout moment.</span></li>
+        <li><span><strong>Rendre le site accessible :</strong> quand quelqu'un tape votre adresse web, le serveur envoie immediatement les fichiers de votre site vers son navigateur pour qu'il puisse le voir.</span></li>
+        <li><span><strong>Faire tourner les applications :</strong> un serveur peut executer du code Python, Node.js ou PHP pour faire fonctionner des applications dynamiques, des bots ou des APIs.</span></li>
+        <li><span><strong>Gerer les bases de donnees :</strong> les informations des utilisateurs, les commandes, les messages sont stockes et geres sur le serveur de facon securisee.</span></li>
+      </ul>
+
+      <p style="margin-top: 14px;">Il existe plusieurs types de serveurs d'hebergement :</p>
+      <div class="types-grid">
+        <div class="type-box">
+          <div class="type-title">Hebergement partage</div>
+          <div class="type-desc">Votre site partage le meme serveur avec des centaines d'autres sites. Le moins cher mais aussi le moins performant. Ideal pour les petits sites et les debutants.</div>
+        </div>
+        <div class="type-box">
+          <div class="type-title">Serveur dedie</div>
+          <div class="type-desc">Vous avez un serveur entier rien que pour vous. Tres performant et securise, mais plus couteux. Pour les grandes entreprises et les sites a fort trafic.</div>
+        </div>
+        <div class="type-box">
+          <div class="type-title">Hebergement cloud</div>
+          <div class="type-desc">Votre site est heberge sur un reseau de serveurs dans le monde entier. Tres flexible, on paie uniquement ce qu'on consomme. La solution moderne la plus utilisee aujourd'hui.</div>
+        </div>
+        <div class="type-box">
+          <div class="type-title">VPS (Serveur Prive Virtuel)</div>
+          <div class="type-desc">Un compromis entre l'hebergement partage et le serveur dedie. Une partie d'un serveur est reservee uniquement pour vous, a un prix abordable avec de bonnes performances.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 AVANTAGES ET INCONVENIENTS -->
+  <div class="card" id="avantages">
+    <div class="card-header">
+      <div class="card-num">02</div>
+      <h2>Avantages et inconvenients</h2>
+    </div>
+    <div class="card-body">
+      <p>
+        Un serveur d'hebergement apporte des benefices enormes pour tout projet en ligne, mais il faut aussi connaitre ses limites pour bien choisir son hebergement.
+      </p>
+
+      <p><strong>Les avantages :</strong></p>
+      <ul class="liste">
+        <li><span><strong>Accessibilite mondiale :</strong> votre site est visible depuis n'importe quel pays, sur n'importe quel appareil, a n'importe quelle heure. Un client a Paris, Abidjan ou New York peut y acceder en meme temps sans probleme.</span></li>
+        <li><span><strong>Disponibilite permanente :</strong> contrairement a votre ordinateur personnel que vous eteignez la nuit, un serveur d'hebergement tourne 24h/24. Vos clients peuvent acceder a votre service meme quand vous dormez.</span></li>
+        <li><span><strong>Securite et sauvegarde :</strong> les bons hebergeurs sauvegardent automatiquement vos donnees chaque jour, protegent votre site contre les pirates et garantissent que vos informations ne seront pas perdues en cas de panne.</span></li>
+        <li><span><strong>Performance et rapidite :</strong> un site heberge sur un bon serveur se charge rapidement pour les visiteurs. La vitesse influence directement le nombre de visiteurs et les ventes d'une boutique en ligne.</span></li>
+        <li><span><strong>Credibilite professionnelle :</strong> un site avec un nom de domaine et un hebergement professionnel inspire confiance aux clients. C'est la difference entre une boutique dans un vrai local et une boutique dans la rue.</span></li>
+      </ul>
+
+      <div class="highlight">
+        Pour un etudiant ou un developpeur ivoirien, heberger son projet en ligne sur Railway ou Vercel gratuitement permet de montrer son travail a des recruteurs, clients ou investisseurs du monde entier depuis Abidjan.
+      </div>
+
+      <p><strong>Les inconvenients :</strong></p>
+      <ul class="liste liste-red">
+        <li><span><strong>Cout mensuel :</strong> les hebergements professionnels sont payants et representent une charge mensuelle pour les entreprises. Meme si des options gratuites existent, elles ont des limitations en termes de performances et de fonctionnalites.</span></li>
+        <li><span><strong>Dependance au fournisseur :</strong> si votre hebergeur tombe en panne, votre site devient inaccessible. En 2021, une panne d'AWS a rendu inaccessibles des milliers de sites dans le monde pendant plusieurs heures.</span></li>
+        <li><span><strong>Necessite des competences techniques :</strong> configurer et gerer un serveur demande des connaissances techniques. Un mauvais parametrage peut rendre le site vulnerable aux attaques ou lent pour les visiteurs.</span></li>
+        <li><span><strong>Risques de securite :</strong> un serveur mal configure peut etre pirate, entrainant le vol de donnees des utilisateurs ou la destruction du site. La securite d'un serveur demande une attention constante.</span></li>
+      </ul>
+
+      <div class="highlight-red">
+        Point important : en Cote d'Ivoire, la connexion internet peut parfois etre instable. Il est conseille de choisir un hebergeur avec des serveurs en Europe ou en Afrique pour garantir une meilleure vitesse d'acces depuis Abidjan.
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 COMMENT UTILISER ET CREER -->
+  <div class="card" id="comment">
+    <div class="card-header">
+      <div class="card-num">03</div>
+      <h2>Comment utiliser un serveur et comment en creer un ?</h2>
+    </div>
+    <div class="card-body">
+
+      <p><strong>Comment utiliser un serveur d'hebergement existant :</strong></p>
+      <ul class="liste">
+        <li><span><strong>Etape 1 — Choisir son hebergeur :</strong> selon votre budget et vos besoins, vous choisissez un fournisseur. Pour debuter gratuitement, Railway, Render ou Vercel sont les meilleures options. Pour un site professionnel, OVH ou AWS sont recommandes.</span></li>
+        <li><span><strong>Etape 2 — Creer un compte :</strong> vous vous inscrivez sur la plateforme choisie et selectionnez le plan adapte a votre projet. La plupart des plateformes modernes proposent un plan gratuit pour commencer.</span></li>
+        <li><span><strong>Etape 3 — Preparer ses fichiers :</strong> vous organisez les fichiers de votre site ou application. Pour les applications Python ou Node.js, on cree un fichier de configuration qui indique au serveur comment lancer l'application.</span></li>
+        <li><span><strong>Etape 4 — Deployer son projet :</strong> on envoie ses fichiers sur le serveur. Avec Railway ou Vercel, il suffit de connecter son compte GitHub et le deploiement se fait automatiquement en quelques minutes.</span></li>
+        <li><span><strong>Etape 5 — Configurer le nom de domaine :</strong> on lie son hebergement a un nom de domaine personnalise pour que les visiteurs accedent au site avec une adresse comme www.monsite.com.</span></li>
+      </ul>
+
+      <div class="highlight">
+        Avec les plateformes modernes comme Railway ou Vercel, deployer un site prend moins de 5 minutes. On connecte son GitHub, on clique sur deployer et le site est en ligne dans le monde entier.
+      </div>
+
+      <p>Les principales plateformes d'hebergement :</p>
+      <div class="outils-list">
+        <div class="outil-item">
+          <div class="outil-name">Railway — Gratuit pour debuter</div>
+          <div class="outil-desc">Ideal pour deployer des applications Python, des bots Telegram ou des APIs. Tres simple a utiliser, on connecte son GitHub et le deploiement est automatique. Recommande pour les etudiants et developpeurs debutants.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">Vercel — Gratuit, ideal pour les sites web</div>
+          <div class="outil-desc">La meilleure option pour heberger des sites web statiques ou des applications front-end. Tres rapide, gratuit et se connecte directement a GitHub. Un seul clic suffit pour mettre son site en ligne.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">Render — Gratuit avec limitations</div>
+          <div class="outil-desc">Alternative a Railway pour heberger des applications web, des APIs et des bases de donnees. Tres bien pour les projets d'etudiants et les petites applications professionnelles.</div>
+        </div>
+        <div class="outil-item">
+          <div class="outil-name">AWS et OVH — Solutions professionnelles</div>
+          <div class="outil-desc">Pour les projets serieux a fort trafic. AWS est le plus grand fournisseur cloud au monde, utilise par Netflix et Airbnb. OVH est tres populaire en Afrique francophone avec un support en francais.</div>
+        </div>
+      </div>
+
+      <p style="margin-top: 24px;"><strong>Peut-on creer son propre serveur ?</strong></p>
+      <p>
+        Oui, il est tout a fait possible de creer son propre serveur. On peut transformer n'importe quel ordinateur en serveur d'hebergement. Voici comment faire avec Python, le moyen le plus simple pour debuter :
+      </p>
+
+      <div class="code-block">
+        <span class="cm"># Creer un serveur web simple avec Python</span><br>
+        <span class="cm"># Ouvrez le terminal dans le dossier de votre site et tapez :</span><br><br>
+        <span class="cm"># Pour Python 3 :</span><br>
+        python -m http.server 8000<br><br>
+        <span class="cm"># Votre site est maintenant accessible a cette adresse :</span><br>
+        <span class="cm"># http://localhost:8000</span><br><br>
+        <span class="cm"># Pour le rendre accessible sur votre reseau local :</span><br>
+        <span class="cm"># http://VOTRE_IP_LOCALE:8000</span>
+      </div>
+
+      <p>
+        Pour un serveur plus professionnel avec Flask en Python, voici comment faire :
+      </p>
+
+      <div class="code-block">
+        <span class="cm"># Installation : pip install flask</span><br><br>
+        <span class="kw">from</span> flask <span class="kw">import</span> Flask<br><br>
+        app = <span class="fn">Flask</span>(__name__)<br><br>
+        <span class="kw">@app</span>.route(<span class="str">"/"</span>)<br>
+        <span class="kw">def</span> <span class="fn">accueil</span>():<br>
+        &nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Bonjour, mon serveur fonctionne !"</span><br><br>
+        <span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:<br>
+        &nbsp;&nbsp;app.<span class="fn">run</span>(host=<span class="str">"0.0.0.0"</span>, port=<span class="str">5000</span>)
+      </div>
+
+      <div class="highlight">
+        La difference entre un serveur local et un serveur en ligne : un serveur local est accessible uniquement sur votre reseau Wi-Fi. Pour le rendre accessible au monde entier, il faut le deployer sur une plateforme comme Railway ou Vercel.
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Veille Technologique — <span>Serveur d'Hebergement</span> — Simplon Cote d'Ivoire
+</footer>
+
+</body>
+</html>
